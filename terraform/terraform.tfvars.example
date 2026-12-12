@@ -1,0 +1,11 @@
+project_id  = "mi-proyecto-academico"
+region      = "us-central1"
+environment = "demo"
+
+# Estas imágenes son ejemplos. Para un despliegue real deben existir.
+receiver_image  = "us-central1-docker.pkg.dev/mi-proyecto-academico/apps/receiver:latest"
+inference_image = "us-central1-docker.pkg.dev/mi-proyecto-academico/apps/inference:latest"
+
+# Opcional:
+# billing_account_id = "000000-000000-000000"
+# monthly_budget_usd = 100

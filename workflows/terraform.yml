@@ -1,0 +1,77 @@
+name: Terraform académico
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: "Ejecutar terraform apply (requiere configurar GCP)"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Formato y validación
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.8
+
+      - name: Revisar formato
+        run: terraform -chdir=terraform fmt -check
+
+      - name: Inicializar sin backend remoto
+        run: terraform -chdir=terraform init -backend=false
+
+      - name: Validar configuración
+        run: terraform -chdir=terraform validate
+
+  optional-deploy:
+    name: Despliegue manual opcional
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy == true
+    needs: validate
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Autenticarse en GCP
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_CREDENTIALS }}
+
+      - name: Instalar Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.8
+
+      - name: Inicializar Terraform
+        run: terraform -chdir=terraform init
+
+      - name: Crear plan
+        run: |
+          terraform -chdir=terraform plan -out=tfplan \
+            -var="project_id=${{ vars.GCP_PROJECT_ID }}" \
+            -var="region=${{ vars.GCP_REGION }}" \
+            -var="receiver_image=${{ vars.RECEIVER_IMAGE }}" \
+            -var="inference_image=${{ vars.INFERENCE_IMAGE }}" \
+            -var="billing_account_id=${{ vars.BILLING_ACCOUNT_ID }}"
+
+      - name: Aplicar plan
+        run: terraform -chdir=terraform apply -auto-approve tfplan
