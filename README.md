@@ -1,4 +1,4 @@
-# Plataforma académica de inferencia IA en GCP
+# Plataforma Interna de Inferencia IA en GCP
 
 Repositorio inicial de **Terraform** y **GitHub Actions** que representa una arquitectura para recibir solicitudes desde Jira, procesarlas de forma asíncrona y ejecutar inferencia en Google Cloud.
 
@@ -36,10 +36,9 @@ flowchart LR
 ## 2. Estructura sencilla del repositorio
 
 ```text
-gcp-ai-inference-academico/
-├── .github/
-│   └── workflows/
-│       └── terraform.yml
+Inferencia-IA-en-GCP/
+├── workflows/
+│   ├── terraform.yml
 ├── terraform/
 │   ├── main.tf
 │   ├── variables.tf
@@ -59,10 +58,8 @@ gcp-ai-inference-academico/
 - **`variables.tf`** evita escribir valores concretos dentro del código.
 - **`terraform.tfvars.example`** muestra qué datos se necesitarían sin publicar credenciales ni valores reales.
 - **`openapi.yaml.tftpl`** define el endpoint que API Gateway expondría a Jira.
-- **`.github/workflows/terraform.yml`** muestra una pipeline de validación y un despliegue manual opcional.
+- **`workflows/terraform.yml`** muestra una pipeline de validación y un despliegue manual opcional.
 - **`USO_IA.md`** responde de forma separada al requisito del profesor sobre uso de inteligencia artificial.
-
-Esta organización reduce la entrega a **10 archivos** y evita módulos, entornos, aplicaciones de ejemplo, runbooks y controles de producción que no son necesarios para una primera práctica.
 
 ## 3. Recursos definidos en Terraform
 
@@ -78,7 +75,6 @@ El ejemplo incluye de forma representativa:
 - Firestore, Cloud Storage y Secret Manager.
 - Permisos IAM básicos entre los componentes.
 - Dashboard sencillo de Cloud Monitoring.
-- Presupuesto opcional, solo si se informa una cuenta de facturación.
 
 Los valores de **GPU L4, 4 vCPU, 32 GiB, concurrencia 1 y máximo 5 instancias** son parámetros iniciales de la práctica; no se presentan como un dimensionamiento definitivo.
 
@@ -118,32 +114,7 @@ terraform validate
 
 `terraform validate` revisa la estructura del código. Un `plan` o `apply` real requeriría credenciales, APIs, facturación, cuota de GPU e imágenes de contenedor existentes.
 
-## 6. Cómo subirlo a GitHub
-
-### Opción A: desde la página web
-
-1. Entre en [GitHub](https://github.com/) y seleccione **New repository**.
-2. Use un nombre como `gcp-ai-inference-academico`.
-3. Seleccione **Public** o **Private** según lo indicado por el profesor.
-4. No añada otro README, porque este ZIP ya lo contiene.
-5. Cree el repositorio.
-6. Descomprima el ZIP y cargue su contenido mediante **Add file → Upload files**.
-7. Confirme con un mensaje como `Entrega inicial Terraform GCP`.
-
-### Opción B: con Git
-
-```bash
-git init
-git add .
-git commit -m "Entrega inicial Terraform GCP"
-git branch -M main
-git remote add origin https://github.com/USUARIO/gcp-ai-inference-academico.git
-git push -u origin main
-```
-
-Sustituya `USUARIO` por su usuario u organización de GitHub.
-
-## 7. Configuración opcional para ejecutar la pipeline
+## 6. Configuración opcional para ejecutar la pipeline
 
 La validación no necesita secretos. El despliegue manual necesitaría:
 
@@ -161,7 +132,7 @@ La validación no necesita secretos. El despliegue manual necesitaría:
 
 Para una solución real sería preferible usar **Workload Identity Federation** en lugar de una clave JSON. Se omite aquí para mantener el ejercicio comprensible y centrado en los conceptos iniciales.
 
-## 8. Límites del entregable
+## 7. Límites del entregable
 
 - No se ha ejecutado `terraform plan` ni `terraform apply` contra GCP.
 - No se incluye una aplicación FastAPI ni un modelo, porque el objetivo de esta entrega es representar infraestructura y pipeline.
@@ -169,6 +140,6 @@ Para una solución real sería preferible usar **Workload Identity Federation** 
 - El modelo abierto, la cuantización, la licencia y las necesidades reales de VRAM deben decidirse antes de un despliegue.
 - Las cuotas, permisos, costes, regiones compatibles y nombres globalmente únicos deben revisarse en un proyecto real.
 
-## 9. Uso de inteligencia artificial
+## 8. Uso de inteligencia artificial
 
 El prompt empleado, las correcciones propuestas y las decisiones tomadas están documentados en [USO_IA.md](USO_IA.md).
